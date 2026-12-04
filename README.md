@@ -1,3 +1,11 @@
+# Weather App — React Prototype
+
+React and Axios exercise exploring browser geolocation and weather-data presentation.
+
+`src/App.js` requests location permission and attempts a weather API request, with loading and error states. The request does not currently pass coordinates and the expected response structure needs reconciliation with the provider. Review credential configuration, permissions and API compatibility before running. No live weather accuracy is claimed.
+
+## Previous documentation
+
 # Getting Started with Create React App
 
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
