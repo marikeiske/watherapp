@@ -7,7 +7,6 @@ const WeatherApp = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  const API_KEY = 'ac71zwlbqc1w580r8ta69vr90wthejbc2jg0896m'; // Substitua pela sua chave da API Weather
 
   useEffect(() => {
     // Função para obter a localização atual do usuário
@@ -33,16 +32,13 @@ const WeatherApp = () => {
 
     getLocation();
   }, []);
-  <script src="http://localhost:3000"></script>
 
   useEffect(() => {
-    if (location.lat && location.lon) {
+    if (location.lat !== null && location.lon !== null) {
       // Faz a chamada para a API Weather
       const fetchWeatherData = async () => {
         try {
-          const response = await axios.get(
-            `https://api.hgbrasil.com/weather?API_KEY=SUA-CHAVE`      //AQUIIIIIIIIIIIII
-          );
+          const response = await axios.get('/api/weather', { params: { lat: location.lat, lon: location.lon }, timeout: 10000 });
           setWeatherData(response.data);
           setLoading(false);
         } catch (error) {
